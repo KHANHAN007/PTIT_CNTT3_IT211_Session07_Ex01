@@ -1,0 +1,20 @@
+package com.ex01.aspect;
+
+import org.aspectj.lang.ProceedingJoinPoint;
+import org.aspectj.lang.annotation.Around;
+import org.aspectj.lang.annotation.Aspect;
+import org.springframework.stereotype.Component;
+
+@Aspect
+@Component
+public class PerformanceLoggingAspect {
+    @Around("execution(* com.ex01.service.*.*(..))")
+    public Object logExecutionTime(ProceedingJoinPoint joinPoint) throws Throwable{
+        long startTime = System.currentTimeMillis();
+        Object result = joinPoint.proceed();
+        long endTime = System.currentTimeMillis();
+        String methodName = joinPoint.getSignature().toShortString();
+        System.out.println("ASPECT: " + methodName + " executed in " + (endTime - startTime) + " ms");
+        return result;
+    }
+}
